@@ -1,6 +1,6 @@
 group members:
-Omar Asalhi
-Yusuf AL Adawi
-Al khalil Al-Quseimi
-Mohammad Rafai
-Talib Al Ghafri
+Omar Asalhi  
+Yusuf AL Adawi  
+Al khalil Al-Quseimi  
+Mohammad Rafai  
+Talib Al Ghafri  
