@@ -11,5 +11,5 @@ void Player::Update(float dt) {
 
 //draw player(coord-x,coord-y,width,height,color)
 void Player::Draw() {
-    DrawRectangle(x, y, size, size, RED);
+    DrawRectangle(x, y, size, size, RED); //allows the square to be shown on screen
 }
