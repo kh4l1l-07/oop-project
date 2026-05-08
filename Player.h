@@ -10,5 +10,5 @@ class Player {
     float velocity;
 
     void Update(float dt);
-    void Draw();
+    void Draw(); // draws the character onto the screen
 };
