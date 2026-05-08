@@ -9,6 +9,6 @@ class Player {
     float size;
     float velocity;
 
-    void Update(float dt);
+    void Update(float dt); //refreshes the screen 60 times per second
     void Draw(); // draws the character onto the screen
 };
