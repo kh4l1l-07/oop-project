@@ -11,13 +11,8 @@ int main()
     InitWindow(screenWidth, screenHeight, "My RPG Shooter");
     SetTargetFPS(60);
 
-    //create and define the object player
+    //create player object
     Player player;
-    player.x = 700;
-    player.y = 500;
-    player.size = 40;
-    player.velocity = 300.0;
-
     //screen
     while (!WindowShouldClose())
     {
