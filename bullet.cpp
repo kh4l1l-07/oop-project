@@ -14,3 +14,7 @@ void bullet::Draw()
 {
     DrawRectangle(x, y, size, size, YELLOW);
 }
+
+Rectangle bullet::Getrect() {
+    return {x, y, size, size};
+}
