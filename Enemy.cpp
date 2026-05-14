@@ -11,6 +11,11 @@ Enemy::Enemy() {
     alive=true;
 }
 
+//getter method
+Rectangle Enemy::Getrect() {
+    return Rectangle(x, y, size, size);
+}
+
 void Enemy::Update(float playerX, float playerY, float dt) {
     //stops updating the dead zombies(well technically they ARE alr dead lol)
     if (alive != true) return;
