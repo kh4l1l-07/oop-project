@@ -8,6 +8,9 @@ class Enemy: public Entity {
     Enemy();
     bool alive;
 
+    //getter method
+    Rectangle Getrect();
+
     void Update(float playerX, float playerY, float dt);
     void Draw();
 };
