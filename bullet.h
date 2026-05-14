@@ -10,5 +10,4 @@ class bullet {
 
     void Update(float dt);
     void Draw();
-    bool IsOffScreen(int screenWidth, int screenHeight);
 };
