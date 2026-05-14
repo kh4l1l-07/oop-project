@@ -3,20 +3,14 @@
 #include "raylib.h"
 #include <vector>
 #include "bullet.h"
+#include "Entity.h"
+using namespace std;
 
-class Player {
+class Player: public Entity {
     public:
 
-    float x;
-    float y;
-    float size;
-    float velocity;
-    //these are the last directions the player moved towards
-    int last_dx;
-    int last_dy;
-
     //list of bullets
-    std::vector<bullet> bullets;
+    vector<bullet> bullets;
 
     float fireCooldown;
     float fireRate;
