@@ -50,12 +50,8 @@ int main()
                 //pass by reference(not a copy so u can acc change it)
                 bullet& b = player.bullets[j];
 
-                //create hitboxes
-                Rectangle bulletRect = { b.x, b.y, b.size, b.size };
-                Rectangle enemyRect = { enemy.x, enemy.y, enemy.size, enemy.size };
-
-                //checks if the 2 rects above are overlapping
-                if (CheckCollisionRecs(bulletRect, enemyRect))
+                //checks if the 2 rects we "Got" which are bullet and enemy are overlapping
+                if (CheckCollisionRecs(b.Getrect(), enemy.Getrect()))
                 {
                     //kills enemy(stop draw and update)
                     enemy.alive = false;
