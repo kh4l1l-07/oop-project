@@ -1,3 +1,5 @@
+// Created by kh4l1 on 08/05/2026.
+#include "bullet.h"
 #include "bullet.h"
 #include <raylib.h>
 
@@ -10,10 +12,5 @@ void bullet::Update(float dt)
 
 void bullet::Draw()
 {
-    DrawRectangle(x, y, size, size, BLUE);
-}
-
-bool bullet::IsOffScreen(int screenWidth, int screenHeight)
-{
-    return (x < 0 || x > screenWidth || y < 0 || y > screenHeight);
+    DrawRectangle(x, y, size, size, YELLOW);
 }
