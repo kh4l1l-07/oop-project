@@ -7,10 +7,11 @@ class Enemy: public Entity {
     public:
     Enemy();
     bool alive;
+float targetX, targetY;  
 
     //getter method
     Rectangle Getrect();
-
-    void Update(float playerX, float playerY, float dt);
-    void Draw();
+    void SetTarget(float px, float py); 
+    void Update(float dt) override;
+    void Draw() override; 
 };

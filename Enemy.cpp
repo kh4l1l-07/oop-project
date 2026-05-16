@@ -3,25 +3,27 @@
 using namespace std;
 
 //enemy constructor
-Enemy::Enemy() {
-    x = 100;
-    y = 100;
-    size = 40;
-    velocity=200.0;
-    alive=true;
+Enemy::Enemy() : Entity(100, 100, 40, 200.0f) {  
+    alive = true;
+    targetX = 0;
+    targetY = 0;
 }
 
 //getter method
 Rectangle Enemy::Getrect() {
     return Rectangle(x, y, size, size);
 }
+void Enemy::SetTarget(float px, float py) {
+    targetX = px;
+    targetY = py;
+}
 
-void Enemy::Update(float playerX, float playerY, float dt) {
+void Enemy::Update(float dt) {  
     //stops updating the dead zombies(well technically they ARE alr dead lol)
     if (alive != true) return;
 
-    float dx = playerX - x;
-    float dy = playerY - y;
+    float dx = targetX - x;
+    float dy = targetY - y;
 
     float distance = sqrt(dx * dx + dy * dy);
     if (distance!= 0) {

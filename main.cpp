@@ -18,8 +18,7 @@ int main()
     for (int i = 0; i < 5; i++)
     {
         Enemy e;
-        e.x = 100 + i * 120;
-        e.y = 100;
+       e.SetPosition(100 + i * 120, 100);
         enemies.push_back(e);
     }
 
@@ -31,7 +30,8 @@ int main()
 
         for (int i = 0; i < enemies.size(); i++)
         {
-            enemies[i].Update(player.x, player.y, dt);
+            enemies[i].SetTarget(player.GetX(), player.GetY());
+            enemies[i].Update(dt);
         }
 
 

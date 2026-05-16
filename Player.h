@@ -1,4 +1,3 @@
-// Created by kh4l1 on 08/05/2026.
 #pragma once
 #include "raylib.h"
 #include <vector>
@@ -6,17 +5,14 @@
 #include "Entity.h"
 using namespace std;
 
-class Player: public Entity {
-    public:
-
-    //list of bullets
+class Player : public Entity {
+public:
     vector<bullet> bullets;
-
     float fireCooldown;
     float fireRate;
     int ammo;
 
     Player();
-    void Update(float dt);
-    void Draw();
+    void Update(float dt) override;
+    void Draw() override;
 };
