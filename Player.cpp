@@ -2,15 +2,11 @@
 #include "Player.h"
 #include <cmath>
 
-Player::Player() {
-    x = 700;
-    y = 500;
-    size = 40;
-    velocity = 300.0;
+Player::Player() : Entity(700, 500, 40, 300.0f) {
     fireCooldown = 0;
-    fireRate = 0.3;
-    //u spawn w 10 bullets
+    fireRate = 0.3f;
     ammo = 10;
+}
 
 }
 
