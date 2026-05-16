@@ -1,5 +1,3 @@
-// Created by kh4l1 on 13/05/2026.
-#pragma once
 #pragma once
 
 class Entity {
