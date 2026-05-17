@@ -72,6 +72,7 @@ int main()
                     //kills enemy and might spawn loot
                     if (enemy.hp <= 0) {
                         enemy.alive = false;
+                        player.kills++;
 
                         //50% chance of spawning loot
                         if (GetRandomValue(0,1)==1) {
