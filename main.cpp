@@ -3,22 +3,30 @@
 #include "Enemy.h"
 #include "bullet.h"
 #include <vector>
+#include "Loot.h"
 
 using namespace std;
 
 int main()
 {
-    InitWindow(1400, 1000, "Game");
+    InitWindow(GetScreenWidth(), GetScreenHeight(), "Game");
     SetTargetFPS(60);
 
     Player player;
     vector<Enemy> enemies;
+    vector<Loot> loots;
 
+    int current_wave = 1;
+    int max_wave = 10;
+    bool wave_in_progress = true;
+
+    ;
     // spawn enemies ONCE
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < 3; i++)
     {
         Enemy e;
-       e.SetPosition(100 + i * 120, 100);
+        e.x = 100 + i * 120;
+        e.y = 100;
         enemies.push_back(e);
     }
 
@@ -26,22 +34,27 @@ int main()
     {
         float dt = GetFrameTime();
 
-        player.Update(dt);
-
-        for (int i = 0; i < enemies.size(); i++)
-        {
-            enemies[i].SetTarget(player.GetX(), player.GetY());
-            enemies[i].Update(dt);
+        //updates player if alive only
+        if (player.alive) {
+            player.Update(dt);
         }
 
+        //Updates enemies if player is alive only
+        if (player.alive) {
+            for (int i = 0; i < enemies.size(); i++)
+            {
+                enemies[i].Update(player.x, player.y, dt);
+            }
 
-        //checks bullet collision
-        //for every enemy
+        }
+
+        //collision logic
         for (int i = 0; i < enemies.size(); i++)
         {
             //pass by reference(not a copy so u can acc change it)
             Enemy& enemy = enemies[i];
 
+            //skip enemy if dead
             if (!enemy.alive) continue;
 
             //backward loop-iteration avoids skipping bullets trst me guys i tried
@@ -53,8 +66,23 @@ int main()
                 //checks if the 2 rects we "Got" which are bullet and enemy are overlapping
                 if (CheckCollisionRecs(b.Getrect(), enemy.Getrect()))
                 {
-                    //kills enemy(stop draw and update)
-                    enemy.alive = false;
+                    //enemy takes damage
+                    enemy.hp-=b.damage;
+
+                    //kills enemy and might spawn loot
+                    if (enemy.hp <= 0) {
+                        enemy.alive = false;
+
+                        //50% chance of spawning loot
+                        if (GetRandomValue(0,1)==1) {
+                            Loot l;
+                            l.x = enemy.x;
+                            l.y = enemy.y;
+                            l.size = 20;
+                            l.type= GetRandomValue(0,2);
+                            loots.push_back(l);
+                        }
+                    }
 
                     //erases the bullet at index j(the bullet that hit)
                     player.bullets.erase(player.bullets.begin() + j);
@@ -62,7 +90,56 @@ int main()
                     break; // stop checking bullets for this enemy
                 }
             }
+
+            //checks if zombie is damaging u
+            if (CheckCollisionRecs(enemy.Getrect(), player.Getrect())) {
+                if (player.no_ouch_timer<=0) {
+                    player.hp-= enemy.damage;
+                    player.no_ouch_timer = player.no_ouch_duration;
+                }
+            }
         }
+
+        for (int i = loots.size() - 1; i >= 0; i--) {
+            if (CheckCollisionRecs(player.Getrect(),loots[i].GetRect())) {
+                if (loots[i].type==0){player.hp+=2;}
+                else if (loots[i].type==1) {player.ammo+=5;}
+                else if (loots[i].type==2) {player.damage+=0.5;}
+                loots.erase(loots.begin() + i);
+            }
+        }
+
+        if (player.hp<=0) {
+            player.alive = false;
+        }
+
+        bool alldead = true;
+        for (int i = 0; i < enemies.size(); i++) {
+            if (enemies[i].alive) {
+                alldead = false;
+                break;
+            }
+        }
+
+        if (alldead && wave_in_progress){
+            current_wave++;
+            wave_in_progress = false;
+            enemies.clear();
+            int enemies_count = 3 + current_wave;
+            for (int i = 0; i < enemies_count; i++) {
+                Enemy e;
+                e.x = GetRandomValue(40,GetScreenWidth()-40);
+                e.y = GetRandomValue(40,GetScreenHeight()-40);
+                e.hp = 2 + current_wave;
+                e.damage = 0.5 + current_wave;
+                enemies.push_back(e);
+            }
+        }
+
+        if (!alldead) {
+            wave_in_progress = true;
+        }
+
 
         BeginDrawing();
         ClearBackground(BLACK);
@@ -72,6 +149,14 @@ int main()
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
+        }
+
+        for (int i = 0; i < loots.size(); i++) {
+            loots[i].Draw();
+        }
+
+        if (!player.alive) {
+            DrawText("YOU DIED", GetScreenWidth()/2, GetScreenHeight()/2, 80, RED);
         }
 
         EndDrawing();
