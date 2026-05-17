@@ -2,12 +2,13 @@
 #include "Player.h"
 #include <cmath>
 
-Player::Player() : Entity(700, 500, 40, 300.0f) {
+//
+Player::Player():Entity(700,500,40,300.0,3,true) {
     fireCooldown = 0;
-    fireRate = 0.3f;
-    ammo = 10;
-}
-
+    fireRate = 0.3;
+    //u spawn w 12 bullets
+    ammo = 12;
+    damage = 1.0;
 }
 
 
@@ -44,7 +45,7 @@ void Player::Update(float dt) {
 
         p.speed = 600.0;
         p.size = 8;
-        p.damage = 1;
+        p.damage = damage;
 
         bullets.push_back(p);
         ammo--;
@@ -56,6 +57,8 @@ void Player::Update(float dt) {
     {
         bullets[i].Update(dt);
     }
+
+    if (no_ouch_timer>0){no_ouch_timer-=dt;}
 }
 
 void Player::Draw() {
@@ -67,4 +70,8 @@ void Player::Draw() {
     {
         bullets[i].Draw();
     }
+}
+
+Rectangle Player::Getrect() {
+    return {x, y, size, size};
 }
