@@ -1,27 +1,12 @@
+// Created by kh4l1 on 13/05/2026.
 #pragma once
-
 class Entity {
-protected:
+    public:
     float x;
     float y;
     float size;
     float velocity;
+    float hp;
+    bool alive;
 
-public:
-    Entity(float x, float y, float size, float velocity);
-
-    virtual ~Entity();
-
-    // Getters
-    float GetX() const;
-    float GetY() const;
-    float GetSize() const;
-    float GetVelocity() const;
-
-    // Setters
-    void SetPosition(float newX, float newY);
-    void SetVelocity(float newVelocity);
-
-    virtual void Update(float dt) = 0;
-    virtual void Draw() = 0;
 };
