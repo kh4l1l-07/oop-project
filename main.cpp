@@ -156,7 +156,8 @@ int main()
         }
 
         if (!player.alive) {
-            DrawText("YOU DIED", GetScreenWidth()/2, GetScreenHeight()/2, 80, RED);
+            DrawText("YOU DIED", GetScreenWidth()/2 - 150 , GetScreenHeight()/2 - 50, 80, RED);
+            DrawText(TextFormat("Kills: %i", player.kills), GetScreenWidth()/2 - 60 , GetScreenHeight()/2 + 50 , 40, WHITE);
         }
 
         EndDrawing();
