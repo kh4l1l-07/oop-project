@@ -9,6 +9,7 @@ Player::Player():Entity(700,500,40,300.0,3,true) {
     //u spawn w 12 bullets
     ammo = 12;
     damage = 1.0;
+    kills = 0; //for kill count
 }
 
 
