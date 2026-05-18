@@ -15,6 +15,7 @@ class Player: public Entity {
     float fireRate;
     int ammo;
     float damage;
+    int kills; //for kill counter
 
     //invincibility
     float no_ouch_timer = 0.0;

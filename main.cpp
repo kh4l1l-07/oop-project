@@ -72,6 +72,7 @@ int main()
                     //kills enemy and might spawn loot
                     if (enemy.hp <= 0) {
                         enemy.alive = false;
+                        player.kills++;
 
                         //50% chance of spawning loot
                         if (GetRandomValue(0,1)==1) {
@@ -150,7 +151,13 @@ int main()
 
         DrawText(TextFormat("AMMO: %i", player.ammo), 20, 60, 30, WHITE); //ammo counter display while playing
 
-        
+      
+        //hp bar
+        DrawRectangle(20, 100, 200, 20, DARKGRAY);
+        DrawRectangle(20, 100, player.hp * 40, 20, RED);
+        DrawText(TextFormat("HP: %i/5", (int)player.hp), 220, 100, 20, WHITE);
+
+      
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
@@ -161,7 +168,8 @@ int main()
         }
 
         if (!player.alive) {
-            DrawText("YOU DIED", GetScreenWidth()/2, GetScreenHeight()/2, 80, RED);
+            DrawText("YOU DIED", GetScreenWidth()/2 - 150 , GetScreenHeight()/2 - 50, 80, RED);
+            DrawText(TextFormat("Kills: %i", player.kills), GetScreenWidth()/2 - 60 , GetScreenHeight()/2 + 50 , 40, WHITE);
         }
 
         EndDrawing();
