@@ -147,11 +147,17 @@ int main()
 
         player.Draw();
 
+        DrawText(TextFormat("WAVE: %i", current_wave), 20, 20, 30, RED); //wave counter display while playing
+
+        DrawText(TextFormat("AMMO: %i", player.ammo), 20, 60, 30, WHITE); //ammo counter display while playing
+
+      
         //hp bar
         DrawRectangle(20, 100, 200, 20, DARKGRAY);
         DrawRectangle(20, 100, player.hp * 40, 20, RED);
         DrawText(TextFormat("HP: %i/5", (int)player.hp), 220, 100, 20, WHITE);
 
+      
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
