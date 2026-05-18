@@ -27,7 +27,7 @@ void Guide::DrawTutorial()
     //this is the main tutorial box
     //it appears only at the start of the game before the waves begin
     //after the player presses ENTER, this screen disappears
-    DrawRectangle(GetScreenWidth() / 2 - 420, GetScreenHeight() / 2 - 40, 840, 280, Fade(DARKBLUE, 0.90f));
+    DrawRectangle(GetScreenWidth() / 2 - 420, GetScreenHeight() / 2 - 40, 840, 310, Fade(DARKBLUE, 0.90f));
 
     //tutorial title
     DrawText("Tutorial", GetScreenWidth() / 2 - 60, GetScreenHeight() / 2 - 10, 35, YELLOW);
