@@ -146,6 +146,11 @@ int main()
 
         player.Draw();
 
+        //hp bar
+        DrawRectangle(20, 100, 200, 20, DARKGRAY);
+        DrawRectangle(20, 100, player.hp * 40, 20, RED);
+        DrawText(TextFormat("HP: %i/5", (int)player.hp), 220, 100, 20, WHITE);
+
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
