@@ -16,7 +16,7 @@ int main()
     vector<Enemy> enemies;
     vector<Loot> loots;
 
-    int current_wave = 1;
+    int current_wave = 0;
     int max_wave = 10;
     bool wave_in_progress = true;
 
