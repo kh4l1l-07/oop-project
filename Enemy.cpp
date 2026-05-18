@@ -3,13 +3,19 @@
 using namespace std;
 
 //enemy constructor
-Enemy::Enemy():Entity(100,100,40,150.0,3,true) {
+Enemy::Enemy() {
+    x = 100;
+    y = 100;
+    size = 40;
+    velocity = 150.0;
+    hp = 3;
+    alive = true;
     damage = 1;
 }
 
 //getter method
 Rectangle Enemy::Getrect() {
-    return Rectangle(x, y, size, size);
+    return {x, y, size, size};
 }
 
 void Enemy::Update(float playerX, float playerY, float dt) {
