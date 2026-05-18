@@ -4,6 +4,7 @@
 #include "bullet.h"
 #include <vector>
 #include "Loot.h"
+#include "Guide.h"
 
 using namespace std;
 
@@ -15,6 +16,9 @@ int main()
     Player player;
     vector<Enemy> enemies;
     vector<Loot> loots;
+
+    Guide guide;
+    bool tutorial = true;
 
     int current_wave = 0;
     int max_wave = 10;
@@ -33,6 +37,25 @@ int main()
     while (!WindowShouldClose())
     {
         float dt = GetFrameTime();
+
+//beginning tutorial screen
+//this runs before the normal game starts
+if (tutorial)
+{
+    if (IsKeyPressed(KEY_ENTER))
+    {
+        tutorial = false;
+    }
+
+    BeginDrawing();
+    ClearBackground(BLACK);
+
+    guide.Draw();
+    guide.DrawTutorial();
+
+    EndDrawing();
+    continue;
+}
 
         //updates player if alive only
         if (player.alive) {
