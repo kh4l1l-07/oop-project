@@ -3,15 +3,20 @@
 #include <cmath>
 
 //
-Player::Player():Entity(700,500,40,300.0,3,true) {
-    fireCooldown = 0;
-    fireRate = 0.3;
-    //u spawn w 12 bullets
-    ammo = 12;
-    damage = 1.0;
-    kills = 0; //for kill count
-}
+Player::Player() {
+    x = 700;
+    y = 500;
+    size = 40;
+    velocity = 300.0;
+    hp = 5;
+    alive = true;
 
+    fireCooldown = 0;
+    fireRate = 0.3f;
+    ammo = 10;
+    damage = 1;
+    kills = 0;
+}
 
 void Player::Update(float dt) {
     //movement input:btw y increases as u go down(crazy tbh) AND setting the direction
