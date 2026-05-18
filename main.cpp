@@ -146,6 +146,11 @@ int main()
 
         player.Draw();
 
+        DrawText(TextFormat("WAVE: %i", current_wave), 20, 20, 30, RED); //wave counter display while playing
+
+        DrawText(TextFormat("AMMO: %i", player.ammo), 20, 60, 30, WHITE); //ammo counter display while playing
+
+        
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
