@@ -3,8 +3,8 @@
 #include "Enemy.h"
 #include "bullet.h"
 #include <vector>
-#include "Loot.h"
 #include "Guide.h"
+#include "Loot.h"
 
 using namespace std;
 
@@ -20,9 +20,11 @@ int main()
     Guide guide;
     bool tutorial = true;
 
-    int current_wave = 0;
+    int current_wave = 1;
     int max_wave = 10;
     bool wave_in_progress = true;
+    bool upgrading = false;
+    int CurrentLootIndex = -1;
 
     ;
     // spawn enemies ONCE
@@ -38,39 +40,54 @@ int main()
     {
         float dt = GetFrameTime();
 
-//beginning tutorial screen
-//this runs before the normal game starts
-if (tutorial)
-{
-    if (IsKeyPressed(KEY_ENTER))
-    {
-        tutorial = false;
-    }
+        if (tutorial)
+        {
+            if (IsKeyPressed(KEY_ENTER))
+            {
+                tutorial = false;
+            }
 
-    BeginDrawing();
-    ClearBackground(BLACK);
+            BeginDrawing();
+            ClearBackground(BLACK);
 
-    guide.Draw();
-    guide.DrawTutorial();
+            guide.Draw();
+            guide.DrawTutorial();
 
-    EndDrawing();
-    continue;
-}
+            EndDrawing();
+            continue;
+        }
 
         //updates player if alive only
-        if (player.alive) {
+        if (player.alive&&!upgrading) {
             player.Update(dt);
         }
 
         //Updates enemies if player is alive only
-        if (player.alive) {
+        if (player.alive&&!upgrading) {
             for (int i = 0; i < enemies.size(); i++)
             {
                 enemies[i].Update(player.x, player.y, dt);
             }
-
         }
 
+        if (upgrading) {
+            if (IsKeyPressed(KEY_ONE)) {
+                player.hp+=3;
+                upgrading = false;
+            }
+            if (IsKeyPressed(KEY_TWO)) {
+                player.ammo+=7;
+                upgrading = false;
+            }
+            if (IsKeyPressed(KEY_THREE)) {
+                player.damage+=0.5;
+                upgrading = false;
+            }
+            if (!upgrading && CurrentLootIndex != -1) {
+                loots.erase(loots.begin() + CurrentLootIndex);
+                CurrentLootIndex = -1;
+            }
+        }
         //collision logic
         for (int i = 0; i < enemies.size(); i++)
         {
@@ -103,7 +120,7 @@ if (tutorial)
                             l.x = enemy.x;
                             l.y = enemy.y;
                             l.size = 20;
-                            l.type= GetRandomValue(0,2);
+                            l.type= 1;
                             loots.push_back(l);
                         }
                     }
@@ -126,10 +143,9 @@ if (tutorial)
 
         for (int i = loots.size() - 1; i >= 0; i--) {
             if (CheckCollisionRecs(player.Getrect(),loots[i].GetRect())) {
-                if (loots[i].type==0){player.hp+=2;}
-                else if (loots[i].type==1) {player.ammo+=5;}
-                else if (loots[i].type==2) {player.damage+=0.5;}
-                loots.erase(loots.begin() + i);
+                upgrading = true;
+                CurrentLootIndex = i;
+                break;
             }
         }
 
@@ -174,13 +190,13 @@ if (tutorial)
 
         DrawText(TextFormat("AMMO: %i", player.ammo), 20, 60, 30, WHITE); //ammo counter display while playing
 
-      
+
         //hp bar
         DrawRectangle(20, 100, 200, 20, DARKGRAY);
         DrawRectangle(20, 100, player.hp * 40, 20, RED);
         DrawText(TextFormat("HP: %i/5", (int)player.hp), 220, 100, 20, WHITE);
 
-      
+
         for (int i = 0; i < enemies.size(); i++)
         {
             enemies[i].Draw();
@@ -193,6 +209,15 @@ if (tutorial)
         if (!player.alive) {
             DrawText("YOU DIED", GetScreenWidth()/2 - 150 , GetScreenHeight()/2 - 50, 80, RED);
             DrawText(TextFormat("Kills: %i", player.kills), GetScreenWidth()/2 - 60 , GetScreenHeight()/2 + 50 , 40, WHITE);
+        }
+
+        if (upgrading) {
+            DrawRectangle(300,300,600,400,DARKGRAY);
+            DrawText("CHOOSE UPGRADE",400,320,30,WHITE);
+            DrawText("[1] Heal(+3 hp)", 350, 400, 25, GREEN);
+            DrawText("[2] Ammo(+7 ammo)", 350, 450, 25, YELLOW);
+            DrawText("[3] Damage(+0.5 damage)", 350, 500, 25, RED);
+
         }
 
         EndDrawing();
