@@ -8,5 +8,5 @@ class Entity {
     float velocity;
     float hp;
     bool alive;
-
+virtual ~Entity();
 };
