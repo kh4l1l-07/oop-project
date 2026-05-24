@@ -8,10 +8,9 @@ class bullet {
     float dx, dy;   // direction
     float speed;
     float size;
-    int damage;
-
+    int damage;~bullet();
     //getter method
-    Rectangle Getrect();
+    Rectangle Getrect();bullet operator++(int);
 
     void Update(float dt);
     void Draw();

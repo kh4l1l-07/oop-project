@@ -8,5 +8,13 @@ class Entity {
     float velocity;
     float hp;
     bool alive;
+virtual ~Entity();
 
+float getHP() const;
+void setHP(float value);
+
+
+Entity operator+(float offset) const;
+virtual Rectangle Getrect() const;
+virtual void Draw();
 };
