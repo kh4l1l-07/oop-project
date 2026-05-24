@@ -24,7 +24,9 @@ void Player::Update(float dt) {
     if(IsKeyDown(KEY_S)) {y += velocity * dt;}
     if(IsKeyDown(KEY_A)) {x -= velocity * dt;}
     if(IsKeyDown(KEY_D)) {x += velocity * dt;}
-
+if (ammo < 0)
+{
+    throw std::runtime_error("Ammo cannot be negative");
     //u shoot every dt
     fireCooldown -= dt;
 
