@@ -2,7 +2,7 @@
 #include "bullet.h"
 #include "bullet.h"
 #include <raylib.h>
-
+bullet::~bullet() {}
 //like the physics formula(also like player) btw dx and dy js to show if movement is positive or negative and in what axis
 void bullet::Update(float dt)
 {
