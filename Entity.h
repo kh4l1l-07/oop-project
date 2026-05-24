@@ -9,4 +9,6 @@ class Entity {
     float hp;
     bool alive;
 virtual ~Entity();
+float getHP() const;
+void setHP(float value);
 };
