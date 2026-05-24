@@ -92,10 +92,10 @@ int main()
         for (int i = 0; i < enemies.size(); i++)
         {
             //pass by reference(not a copy so u can acc change it)
-            Enemy& enemy = enemies[i];
+            Enemy* enemy = &enemies[i];
 
             //skip enemy if dead
-            if (!enemy.alive) continue;
+            if (!enemy->alive) continue;
 
             //backward loop-iteration avoids skipping bullets trst me guys i tried
             for (int j = player.bullets.size() - 1; j >= 0; j--)
@@ -104,21 +104,21 @@ int main()
                 bullet& b = player.bullets[j];
 
                 //checks if the 2 rects we "Got" which are bullet and enemy are overlapping
-                if (CheckCollisionRecs(b.Getrect(), enemy.Getrect()))
+                if (CheckCollisionRecs(b.Getrect(), enemy->Getrect()))
                 {
                     //enemy takes damage
-                    enemy.hp-=b.damage;
+                    enemy->hp -= b.damage;
 
                     //kills enemy and might spawn loot
-                    if (enemy.hp <= 0) {
-                        enemy.alive = false;
+                    if (enemy->hp <= 0) {
+                        enemy->alive = false;
                         player.kills++;
 
                         //50% chance of spawning loot
                         if (GetRandomValue(0,1)==1) {
                             Loot l;
-                            l.x = enemy.x;
-                            l.y = enemy.y;
+                            l.x = enemy->x;
+                            l.y = enemy->y;
                             l.size = 20;
                             l.type= 1;
                             loots.push_back(l);
@@ -133,9 +133,9 @@ int main()
             }
 
             //checks if zombie is damaging u
-            if (CheckCollisionRecs(enemy.Getrect(), player.Getrect())) {
+            if (CheckCollisionRecs(enemy->Getrect(), player.Getrect())) {
                 if (player.no_ouch_timer<=0) {
-                    player.hp-= enemy.damage;
+                   player.hp -= enemy->damage;
                     player.no_ouch_timer = player.no_ouch_duration;
                 }
             }
