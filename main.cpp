@@ -7,6 +7,12 @@
 #include "Loot.h"
 
 using namespace std;
+enum TutorialState {
+    INTRO,
+    MOVEMENT_CHECK,
+    COMBAT_PRACTICE,
+    FINISHED
+};
 
 int main()
 {
@@ -18,8 +24,23 @@ int main()
     vector<Loot> loots;
 
     Guide guide;
-    bool tutorial = true;
 
+    bool tutorial = true;
+    TutorialState tutorialState = INTRO;
+
+    bool pressedW = false;
+    bool pressedA = false;
+    bool pressedS = false;
+    bool pressedD = false;
+
+    Enemy practiceEnemy;
+    practiceEnemy.x = GetScreenWidth() / 2 + 220;
+    practiceEnemy.y = GetScreenHeight() / 2 + 80;
+    practiceEnemy.size = 40;
+    practiceEnemy.hp = 1;
+    practiceEnemy.velocity = 0;
+    practiceEnemy.damage = 0;
+    practiceEnemy.alive = true;
     int current_wave = 1;
     int max_wave = 10;
     bool wave_in_progress = true;
@@ -40,22 +61,120 @@ int main()
     {
         float dt = GetFrameTime();
 
-        if (tutorial)
+       //tutorial level runs before the actual wave game
+if (tutorial)
+{
+    if (tutorialState == INTRO)
+    {
+        if (IsKeyPressed(KEY_ENTER))
         {
-            if (IsKeyPressed(KEY_ENTER))
+            tutorialState = MOVEMENT_CHECK;
+        }
+    }
+
+    else if (tutorialState == MOVEMENT_CHECK)
+    {
+        if (IsKeyDown(KEY_W)) {
+            player.y -= player.velocity * dt;
+            pressedW = true;
+        }
+        if (IsKeyDown(KEY_S)) {
+            player.y += player.velocity * dt;
+            pressedS = true;
+        }
+        if (IsKeyDown(KEY_A)) {
+            player.x -= player.velocity * dt;
+            pressedA = true;
+        }
+        if (IsKeyDown(KEY_D)) {
+            player.x += player.velocity * dt;
+            pressedD = true;
+        }
+
+        if (pressedW && pressedA && pressedS && pressedD)
+        {
+            tutorialState = COMBAT_PRACTICE;
+            player.bullets.clear();
+        }
+    }
+
+    else if (tutorialState == COMBAT_PRACTICE)
+    {
+        player.Update(dt);
+
+        for (int i = (int)player.bullets.size() - 1; i >= 0; i--)
+        {
+            bullet& b = player.bullets[i];
+
+            if (practiceEnemy.alive && CheckCollisionRecs(b.Getrect(), practiceEnemy.Getrect()))
             {
-                tutorial = false;
+                practiceEnemy.hp -= b.damage;
+                player.bullets.erase(player.bullets.begin() + i);
+
+                if (practiceEnemy.hp <= 0)
+                {
+                    practiceEnemy.alive = false;
+                    tutorialState = FINISHED;
+                }
+
+                break;
             }
+        }
+    }
 
-            BeginDrawing();
-            ClearBackground(BLACK);
+    else if (tutorialState == FINISHED)
+    {
+        if (IsKeyPressed(KEY_ENTER))
+        {
+            tutorial = false;
 
-            guide.Draw();
-            guide.DrawTutorial();
+            player.x = 700;
+            player.y = 500;
+            player.hp = 5;
+            player.alive = true;
+            player.ammo = 10;
+            player.damage = 1;
+            player.bullets.clear();
 
-            EndDrawing();
             continue;
         }
+    }
+
+    BeginDrawing();
+    ClearBackground(BLACK);
+
+    guide.Draw();
+
+    if (tutorialState == INTRO)
+    {
+        guide.DrawIntro();
+    }
+    else if (tutorialState == MOVEMENT_CHECK)
+    {
+        player.Draw();
+        guide.DrawMovement(pressedW, pressedA, pressedS, pressedD);
+    }
+    else if (tutorialState == COMBAT_PRACTICE)
+    {
+        player.Draw();
+
+        if (practiceEnemy.alive)
+        {
+            practiceEnemy.Draw();
+            DrawText("Practice Enemy", practiceEnemy.x - 45, practiceEnemy.y - 30, 20, WHITE);
+        }
+
+        guide.DrawCombat();
+    }
+    else if (tutorialState == FINISHED)
+    {
+        player.Draw();
+        guide.DrawFinished();
+    }
+
+    EndDrawing();
+    continue;
+}
 
         //updates player if alive only
         if (player.alive&&!upgrading) {
