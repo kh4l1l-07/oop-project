@@ -3,7 +3,7 @@
 //
 
 #include "Entity.h"
-//Destructor Definition
+
 Entity::~Entity() {}
 
 float Entity::getHP() const {
@@ -13,7 +13,16 @@ float Entity::getHP() const {
 void Entity::setHP(float value) {
     hp = value;
 }
+
 Entity Entity::operator+(float offset) const {
     Entity temp = *this;
-    temp.pos.x += offset;
+    temp.x += offset;
     return temp;
+}
+
+Rectangle Entity::Getrect() {
+    return {x, y, size, size};
+}
+
+void Entity::Draw() {
+}
