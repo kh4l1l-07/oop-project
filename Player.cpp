@@ -2,7 +2,6 @@
 #include "Player.h"
 #include <cmath>
 
-//
 Player::Player() {
     x = 700;
     y = 500;
@@ -19,15 +18,17 @@ Player::Player() {
 }
 
 void Player::Update(float dt) {
-    //movement input:btw y increases as u go down(crazy tbh) AND setting the direction
-    if(IsKeyDown(KEY_W)) {y -= velocity * dt;}
-    if(IsKeyDown(KEY_S)) {y += velocity * dt;}
-    if(IsKeyDown(KEY_A)) {x -= velocity * dt;}
-    if(IsKeyDown(KEY_D)) {x += velocity * dt;}
-if (ammo < 0)
-{
-    throw std::runtime_error("Ammo cannot be negative");
-    //u shoot every dt
+    //movement input
+    if (IsKeyDown(KEY_W)) { y -= velocity * dt; }
+    if (IsKeyDown(KEY_S)) { y += velocity * dt; }
+    if (IsKeyDown(KEY_A)) { x -= velocity * dt; }
+    if (IsKeyDown(KEY_D)) { x += velocity * dt; }
+
+    //just in case ammo somehow goes below zero
+    if (ammo < 0) {
+        ammo = 0;
+    }
+
     fireCooldown -= dt;
 
     if (IsMouseButtonDown(MOUSE_BUTTON_LEFT) && fireCooldown <= 0 && ammo > 0)
@@ -38,8 +39,14 @@ if (ammo < 0)
         p.y = y + size / 2;
 
         Vector2 mousePos = GetMousePosition();
-        float dx = mousePos.x - x;
-        float dy = mousePos.y - y;
+
+        //shoot from the middle of the player
+        float playerCenterX = x + size / 2;
+        float playerCenterY = y + size / 2;
+
+        float dx = mousePos.x - playerCenterX;
+        float dy = mousePos.y - playerCenterY;
+
         float distance = sqrt(dx * dx + dy * dy);
 
         if (distance != 0)
@@ -66,14 +73,14 @@ if (ammo < 0)
         bullets[i].Update(dt);
     }
 
-    if (no_ouch_timer>0){no_ouch_timer-=dt;}
+    if (no_ouch_timer > 0) {
+        no_ouch_timer -= dt;
+    }
 }
 
 void Player::Draw() {
-    //draw player(coord-x,coord-y,width,height,color)
     DrawRectangle(x, y, size, size, RED);
 
-    //draws every bullet on screen even if they are more than one
     for (int i = 0; i < bullets.size(); i++)
     {
         bullets[i].Draw();
