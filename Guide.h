@@ -10,5 +10,8 @@ public:
     Guide();
 
     void Draw();
-    void DrawTutorial();
+    void DrawIntro();
+    void DrawMovement(bool w, bool a, bool s, bool d);
+    void DrawCombat();
+    void DrawFinished();
 };
