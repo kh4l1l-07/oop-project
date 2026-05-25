@@ -195,11 +195,11 @@ if (tutorial)
                 upgrading = false;
             }
             if (IsKeyPressed(KEY_TWO)) {
-                player.ammo+=7;
+                player.ammo+=15;
                 upgrading = false;
             }
             if (IsKeyPressed(KEY_THREE)) {
-                player.damage+=0.5;
+                player.damage+=0.75;
                 upgrading = false;
             }
             if (!upgrading && CurrentLootIndex != -1) {
@@ -334,8 +334,8 @@ if (tutorial)
             DrawRectangle(300,300,600,400,DARKGRAY);
             DrawText("CHOOSE UPGRADE",400,320,30,WHITE);
             DrawText("[1] Heal(+3 hp)", 350, 400, 25, GREEN);
-            DrawText("[2] Ammo(+7 ammo)", 350, 450, 25, YELLOW);
-            DrawText("[3] Damage(+0.5 damage)", 350, 500, 25, RED);
+            DrawText("[2] Ammo(+15 ammo)", 350, 450, 25, YELLOW);
+            DrawText("[3] Damage(+0.75 damage)", 350, 500, 25, RED);
 
         }
 
